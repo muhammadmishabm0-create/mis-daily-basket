@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Viewport settings for mobile-first responsive layout -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MiS DAILY BASKET — Your Daily Needs At Your Doorstep</title>
   <style>
+    /* Design Tokens: Forest Green palette, soft sage surface, and amber highlights */
     :root {
       --forest-deep: #1B4332;
       --forest-mid: #2D6A4F;
@@ -63,7 +65,6 @@
       scrollbar-width: none;
     }
 
-    /* Explicit SVG dimensions so icons never render oversized */
     svg.ui-icon {
       display: block;
       flex-shrink: 0;
@@ -86,7 +87,7 @@
       transform: rotate(12deg);
     }
 
-    /* Toast status banner */
+    /* Non-blocking floating notification toast */
     #toastBanner {
       position: fixed;
       top: 14px;
@@ -116,7 +117,6 @@
       border-color: rgba(255, 255, 255, 0.35);
     }
 
-    /* Forest Green Chrome */
     .forest-chrome {
       background: linear-gradient(180deg, #2D6A4F 0%, #1B4332 58%, #133124 100%);
       box-shadow: 0 6px 20px rgba(27, 67, 50, 0.24);
@@ -234,7 +234,6 @@
       line-height: 1;
     }
 
-    /* Search Bar */
     .search-pill-box {
       margin-top: 12px;
       background: #ffffff;
@@ -309,7 +308,6 @@
       color: #fde68a;
     }
 
-    /* Main Content Container */
     .store-main {
       flex: 1;
       width: 100%;
@@ -321,7 +319,7 @@
       gap: 20px;
     }
 
-    /* Banner Carousel with Touch/Drag Swipe */
+    /* Ad Banner Carousel */
     .banner-shell {
       position: relative;
       overflow: hidden;
@@ -467,7 +465,7 @@
       background: rgba(255, 255, 255, 0.65);
     }
 
-    /* Section Headings */
+    /* Categories */
     .section-head {
       display: flex;
       align-items: center;
@@ -507,7 +505,6 @@
       color: var(--ink-muted);
     }
 
-    /* Category Grid & Pills */
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -604,7 +601,7 @@
       border-color: var(--forest-deep);
     }
 
-    /* Products Grid */
+    /* Product Cards Grid */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -845,7 +842,7 @@
       padding: 0 5px;
     }
 
-    /* Floating Bottom Basket Bar */
+    /* Floating Basket Summary Bar */
     .floating-basket-bar {
       position: fixed;
       bottom: 10px;
@@ -896,7 +893,7 @@
       background: var(--amber-hover);
     }
 
-    /* Drawer & Modals */
+    /* Modals & Drawers */
     .overlay-backdrop {
       position: fixed;
       inset: 0;
@@ -1068,7 +1065,6 @@
       color: #334155;
     }
 
-    /* Dialog & Basket Drawer Cards */
     .center-modal-card {
       width: 100%;
       max-width: 480px;
@@ -1237,7 +1233,7 @@
       gap: 8px;
     }
 
-    /* Blue-Route Bike Tracker */
+    /* Live Bike Route Tracker */
     .bike-tracker-card {
       border: 1px solid #93c5fd;
       border-radius: 12px;
@@ -1318,7 +1314,7 @@
       border-radius: 4px;
     }
 
-    /* Admin Workspace */
+    /* Admin Dashboard */
     .admin-fullscreen {
       position: fixed;
       inset: 0;
@@ -1459,6 +1455,30 @@
       margin-top: auto;
     }
 
+    /* Compact preview readiness ribbon inside the storefront flow */
+    .preview-ready-strip {
+      background: #ffffff;
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+    .preview-ready-pill {
+      background: #ecfdf5;
+      color: var(--forest-deep);
+      border: 1px solid #bbf7d0;
+      border-radius: 9999px;
+      padding: 2px 9px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
     @media print {
       body > *:not(#printableBill) {
         display: none !important;
@@ -1508,7 +1528,7 @@
         </button>
       </div>
 
-      <!-- Search Bar with Voice-Recording Microphone -->
+      <!-- Search Bar with Voice Search Button and Clear Button -->
       <div class="search-pill-box">
         <svg class="ui-icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.3">
           <circle cx="11" cy="11" r="7"></circle>
@@ -1532,6 +1552,14 @@
 
   <!-- STOREFRONT MAIN -->
   <main class="store-main">
+    <div class="preview-ready-strip" role="note">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="preview-ready-pill">INTERACTIVE PREVIEW</span>
+        <span>Browse items, enter custom weights (e.g. <strong>50g</strong>), check basket &amp; order tracking, or open <strong>Admin</strong> from the top-left menu.</span>
+      </div>
+      <button type="button" class="link-action-btn" onclick="openAdminDashboard('orders')">Open Admin →</button>
+    </div>
+
     <section aria-label="Featured Ad Banners">
       <div id="bannerCarouselShell" class="banner-shell">
         <div id="bannerCarouselTrack" class="banner-track"></div>
@@ -1702,12 +1730,14 @@
           <span style="font-size:12px;font-weight:800;color:#1B4332;">Ordered Items List</span>
           <span id="orderedItemsBadge" style="font-size:10px;font-weight:800;background:#1B4332;color:#ffffff;padding:2px 8px;border-radius:9999px;"></span>
         </div>
+        <div id="orderedItemsNoticeBox" style="background:#ffffff;border:1px solid #86efac;border-radius:8px;padding:8px;font-size:11.5px;color:#14532d;display:flex;flex-direction:column;gap:6px;"></div>
         <div id="orderedItemsTrackerBox"></div>
         <div id="orderedItemsRows" style="display:flex;flex-direction:column;gap:4px;"></div>
         <div id="orderedItemsTotalsBox" style="background:#ffffff;border-radius:8px;padding:8px;border:1px solid #bbf7d0;font-size:12px;"></div>
-        <div style="display:flex;gap:8px;">
-          <button type="button" onclick="beginFreshBasket()" style="flex:1;padding:8px;border-radius:8px;border:1px solid #1B4332;background:#ffffff;color:#1B4332;font-size:12px;font-weight:700;cursor:pointer;">Start Fresh Basket</button>
-          <button type="button" onclick="closeBasketModal(); openOrdersTrackingModal();" style="flex:1;padding:8px;border-radius:8px;border:none;background:#2563EB;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;">Live Track</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" onclick="beginFreshBasket()" style="flex:1;min-width:120px;padding:8px;border-radius:8px;border:1px solid #1B4332;background:#ffffff;color:#1B4332;font-size:12px;font-weight:700;cursor:pointer;">Start Fresh Basket</button>
+          <button type="button" onclick="closeBasketModal(); openAdminDashboard('orders');" style="flex:1;min-width:120px;padding:8px;border-radius:8px;border:none;background:#1B4332;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;">Admin Dashboard</button>
+          <button type="button" onclick="closeBasketModal(); openOrdersTrackingModal();" style="flex:1;min-width:120px;padding:8px;border-radius:8px;border:none;background:#2563EB;color:#ffffff;font-size:12px;font-weight:700;cursor:pointer;">Live Track</button>
         </div>
       </div>
 
@@ -1871,7 +1901,7 @@
 
           <div>
             <label for="prodUrlInput" style="display:block;font-size:12px;font-weight:700;color:#1b4a26;margin-bottom:4px;">Image / Media URL (Optional)</label>
-            <input id="prodUrlInput" type="url" placeholder="https://example.com/photo.jpg"
+            <input id="prodUrlInput" type="url" placeholder="https://example.com/photo.jpg or video.mp4"
               oninput="document.getElementById('prodMediaData').value=this.value; renderMediaPreview('prodMediaPreview',this.value);" class="field-input" />
           </div>
 
@@ -1880,7 +1910,7 @@
               <div id="prodMediaPreview" style="width:56px;height:56px;border-radius:10px;overflow:hidden;border:1px solid #dce6de;background:#ffffff;flex-shrink:0;"></div>
               <div>
                 <div style="font-size:12px;font-weight:700;color:#1b4a26;">Product Media (Gallery / Files, Video, Camera or URL)</div>
-                <div style="font-size:11px;color:#52665e;">Photos auto-compress for safe storage &amp; fast sync.</div>
+                <div style="font-size:11px;color:#52665e;">Photos auto-compress to small size. Small videos (under 3.5 MB) or URLs supported.</div>
                 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">
                   <label class="upload-file-btn" style="background:#1b4a26;">🖼️ Gallery / Files<input type="file" accept="image/*" class="hidden" onchange="processMediaFile(event,'prodMediaData','prodUrlInput','prodMediaPreview')" /></label>
                   <label class="upload-file-btn" style="background:#2d6a4f;">🎬 Video<input type="file" accept="video/*" class="hidden" onchange="processMediaFile(event,'prodMediaData','prodUrlInput','prodMediaPreview')" /></label>
@@ -2009,8 +2039,10 @@
   </footer>
 
   <script>
+    // Storage key and default store settings for interactive preview
     const STORAGE_KEY = "mis_daily_basket_complete_v4";
     const DEFAULT_WA_NUMBER = "8891530324";
+    const MAX_INLINE_VIDEO_BYTES = 3.5 * 1024 * 1024;
 
     const I18N = {
       en: {
@@ -2088,7 +2120,8 @@
       { id: "Fruits", label: "Fruits", icon: "🍎", img: "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=240&q=75" },
       { id: "Meat & Fish", label: "Meat & Fish", icon: "🐟", img: "https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=240&q=75" },
       { id: "Groceries", label: "Grocery", icon: "🛒", img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=240&q=75" },
-      { id: "Snacks", label: "Snacks (സ്നാക്സ്)", icon: "🍿", img: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=240&q=75" },
+      { id: "Snacks", label: "Snacks (സ്നാക്സ് / പൊരിക്കടികൾ)", icon: "🥟", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=240&q=75" },
+      { id: "Pickles", label: "Pickles (പിക്കിൾസ്)", icon: "🫙", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=240&q=75" },
       { id: "Spices & Powders", label: "Spices & Powders (സ്പൈസസ് & പൊടികൾ)", icon: "🌶️", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=240&q=75" },
       { id: "Toys", label: "Toys (ടോയ്‌സ്)", icon: "🧸", img: "https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=240&q=75" },
       { id: "Chocolates", label: "Chocolates (ചോക്ലേറ്റ്)", icon: "🍫", img: "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=240&q=75" },
@@ -2108,6 +2141,7 @@
       unit: [{ label: "1 pc", factor: 1 }, { label: "2 pcs", factor: 2 }, { label: "5 pcs", factor: 5 }]
     };
 
+    /* Decimal arithmetic helpers to prevent floating-point drift on prices & weights */
     function toDecimal(val, fallback = 0) {
       const n = Number(String(val ?? "").replace(/,/g, "").trim());
       return Number.isFinite(n) ? Math.round(n * 1e6) / 1e6 : fallback;
@@ -2148,8 +2182,9 @@
       { id: 2, name: "Unakka Mulaku", category: "Vegetables", price: 170, cost: 120, unit: "1kg", packGroup: "weight", offerActive: false, offerText: "", img: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=400&q=75" },
       { id: 3, name: "Tomato", category: "Vegetables", price: 36, cost: 22, unit: "1kg", packGroup: "weight", offerActive: true, offerText: "OFFER", img: "https://images.unsplash.com/photo-1546470427-e26264be0b0d?auto=format&fit=crop&w=400&q=75" },
       { id: 4, name: "Fresh Apple", category: "Fruits", price: 140, cost: 98, unit: "1kg", packGroup: "weight", offerActive: false, offerText: "", img: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?auto=format&fit=crop&w=400&q=75" },
-      { id: 5, name: "Banana Chips (സ്നാക്സ്)", category: "Snacks", price: 360, cost: 260, unit: "1kg", packGroup: "weight", offerActive: true, offerText: "KILLER OFFER", img: "https://images.unsplash.com/photo-1621939514649-280e2ee25f60?auto=format&fit=crop&w=400&q=75" },
+      { id: 5, name: "Banana Chips & Porikkadi (പൊരിക്കടികൾ)", category: "Snacks", price: 360, cost: 260, unit: "1kg", packGroup: "weight", offerActive: true, offerText: "KILLER OFFER", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=75" },
       { id: 6, name: "Mixture (മിക്സ്ചർ)", category: "Snacks", price: 220, cost: 155, unit: "1kg", packGroup: "weight", offerActive: false, offerText: "", img: "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=400&q=75" },
+      { id: 15, name: "Kerala Mango Pickle (മാങ്ങാ അച്ചാർ)", category: "Pickles", price: 120, cost: 82, unit: "1kg", packGroup: "weight", offerActive: true, offerText: "OFFER", img: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=75" },
       { id: 7, name: "Chilli Powder (മുളകുപൊടി)", category: "Spices & Powders", price: 240, cost: 175, unit: "1kg", packGroup: "weight", offerActive: false, offerText: "", img: "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=400&q=75" },
       { id: 8, name: "Masala Powder (മസാലപ്പൊടി)", category: "Spices & Powders", price: 320, cost: 230, unit: "1kg", packGroup: "weight", offerActive: false, offerText: "", img: "https://images.unsplash.com/photo-1509358271058-acd22cc93898?auto=format&fit=crop&w=400&q=75" },
       { id: 9, name: "Turmeric Powder (മഞ്ഞൾപ്പൊടി)", category: "Spices & Powders", price: 210, cost: 150, unit: "1kg", packGroup: "weight", offerActive: false, offerText: "", img: "https://images.unsplash.com/photo-1615485290382-441e4d049cb5?auto=format&fit=crop&w=400&q=75" },
@@ -2229,7 +2264,6 @@
     let carouselTimer = null;
     let activeSpeechRec = null;
 
-    // Touch / Drag Swipe state for Banner Carousel
     const bannerDragState = {
       active: false,
       pointerId: null,
@@ -2237,6 +2271,11 @@
       deltaX: 0,
       width: 1
     };
+
+    function sanitizeCatalogProducts(list) {
+      return (Array.isArray(list) ? list : INITIAL_PRODUCTS)
+        .filter(p => p && p.category !== "Milk" && !/^milk$/i.test(p.name || ""));
+    }
 
     function loadAppState() {
       try {
@@ -2255,7 +2294,7 @@
       if (!cleanWa) appState.ownerWaNumber = DEFAULT_WA_NUMBER;
       if (!Array.isArray(appState.additionalNumbers)) appState.additionalNumbers = [];
       if (!Array.isArray(appState.separatePhones)) appState.separatePhones = [];
-      appState.products = (appState.products || INITIAL_PRODUCTS).filter(p => p.category !== "Milk" && !/^milk$/i.test(p.name || ""));
+      appState.products = sanitizeCatalogProducts(appState.products);
       if (!Array.isArray(appState.orders)) appState.orders = [...INITIAL_ORDERS];
       if (!Array.isArray(appState.banners) || !appState.banners.length) appState.banners = [...INITIAL_BANNERS];
       appState.bannerIndex = Math.max(0, Math.min(appState.bannerIndex || 0, appState.banners.length - 1));
@@ -2265,7 +2304,7 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (_) {
-        showToast("Storage full — changes kept in current session.", true);
+        showToast("Local storage full — use image/video URLs or smaller videos.", true);
       }
     }
 
@@ -2274,7 +2313,7 @@
       el.textContent = msg;
       el.className = isError ? "show error" : "show";
       clearTimeout(window._toastTimeout);
-      window._toastTimeout = setTimeout(() => { el.className = ""; }, 2600);
+      window._toastTimeout = setTimeout(() => { el.className = ""; }, 2800);
     }
 
     function getOwnerWhatsAppTarget() {
@@ -2516,7 +2555,6 @@
       showToast(`Re-added items from #${orderId} to My Basket`);
     }
 
-    // Banners Carousel — Touch/Drag Swipe + Video Finish Lock
     function getActiveBanner() {
       if (!appState.banners.length) return null;
       return appState.banners[appState.bannerIndex % appState.banners.length];
@@ -2594,7 +2632,6 @@
           vid.muted = !appState.bannerSoundEnabled;
           vid.currentTime = 0;
           vid.play?.().catch(() => {
-            // If browser blocks unmuted autoplay, fallback to muted playback so video still runs
             if (appState.bannerSoundEnabled) {
               vid.muted = true;
               vid.play?.().catch(() => {});
@@ -2611,7 +2648,6 @@
       clearInterval(carouselTimer);
       carouselTimer = setInterval(() => {
         if (bannerDragState.active || !appState.banners.length) return;
-        // Video banner playback lock: do not auto-advance while active video is still playing
         if (isActiveBannerVideoPlaying()) return;
         appState.bannerIndex = (appState.bannerIndex + 1) % appState.banners.length;
         renderBannersCarousel();
@@ -2691,7 +2727,6 @@
       }
     }
 
-    // Categories
     function toggleAllCircularCategories() {
       appState.expandAllCats = !appState.expandAllCats;
       renderCategories();
@@ -2731,7 +2766,6 @@
       renderProducts();
     }
 
-    // Custom Weight & Decimal Pricing
     function resolveProductPackOrWeight(prod) {
       const customRaw = String(appState.customWeight[prod.id] || "").trim();
       const basePrice = toDecimal(prod.price, 1);
@@ -2916,7 +2950,6 @@
       showToast(`${prod.name} (${sel.label}) added to basket`);
     }
 
-    // Basket & Live Blue-Route Bike Tracker
     function openBasketModal() {
       const p = appState.profile || {};
       if (p.name && !document.getElementById("orderCustName").value) document.getElementById("orderCustName").value = p.name;
@@ -3046,6 +3079,20 @@
       if (lastOrd && lastOrd.items?.length) {
         panel.classList.remove("hidden");
         document.getElementById("orderedItemsBadge").textContent = `#${lastOrd.orderId}`;
+        const targetWa = getOwnerWhatsAppTarget();
+        const waDirectUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(composeOrderWhatsAppMessage(lastOrd))}`;
+        const noticeBox = document.getElementById("orderedItemsNoticeBox");
+        if (noticeBox) {
+          noticeBox.innerHTML = `
+            <div style="font-weight:700;">✓ Added to Admin Dashboard &amp; prepared for WhatsApp (${escapeHtml(targetWa)})</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+              <span style="color:#374151;font-size:11px;">If WhatsApp didn't open automatically, tap below:</span>
+              <a href="${escapeHtml(waDirectUrl)}" target="_blank" rel="noopener"
+                style="display:inline-block;padding:5px 10px;border-radius:7px;background:#16a34a;color:#ffffff;font-weight:700;font-size:11px;text-decoration:none;">
+                Send on WhatsApp →
+              </a>
+            </div>`;
+        }
         document.getElementById("orderedItemsTrackerBox").innerHTML = buildBlueBikeTracker(lastOrd.stage || 1, lastOrd.address);
         document.getElementById("orderedItemsRows").innerHTML = lastOrd.items.map((it, idx) => `
           <div style="display:flex;justify-content:space-between;background:#ffffff;border-radius:6px;padding:5px 8px;border:1px solid #bbf7d0;font-size:12px;">
@@ -3129,13 +3176,21 @@
       appState.lastOrder = orderRecord;
       appState.basket = {};
       persistAppState();
+      if (typeof window.syncStateToCloud === "function" && typeof window.getCloudSnapshot === "function") {
+        window.syncStateToCloud(window.getCloudSnapshot());
+      }
       renderBasketModal();
       renderProducts();
       renderAdminDashboard();
 
       const targetWa = getOwnerWhatsAppTarget();
       const waUrl = `https://wa.me/${targetWa}?text=${encodeURIComponent(composeOrderWhatsAppMessage(orderRecord))}`;
-      try { window.open(waUrl, "_blank", "noopener"); } catch (_) {}
+      try {
+        const openedWin = window.open(waUrl, "_blank", "noopener");
+        if (!openedWin) {
+          showToast(`Order #${orderRecord.orderId} added to Admin! Tap "Send on WhatsApp" in basket for ${targetWa}.`);
+        }
+      } catch (_) {}
 
       const extraTargets = [
         ...appState.additionalNumbers.map(n => ({ label: "Additional", phone: normalizePhoneForWhatsApp(n) })),
@@ -3144,13 +3199,12 @@
 
       if (extraTargets.length) {
         const summaryText = extraTargets.map(x => `${x.label}: ${x.phone}`).join(" • ");
-        showToast(`Order #${orderRecord.orderId} sent to ${targetWa} + synced with ${summaryText}`);
+        showToast(`Order #${orderRecord.orderId} saved (WA target: ${targetWa} + ${summaryText})`);
       } else {
-        showToast(`Order #${orderRecord.orderId} saved & sent to WhatsApp ${targetWa}!`);
+        showToast(`Order #${orderRecord.orderId} saved (WA target: ${targetWa})!`);
       }
     }
 
-    // Admin Dashboard
     function openAdminDashboard(tab = "orders") {
       populateCategoryDropdown();
       renderAdminDashboard();
@@ -3302,7 +3356,6 @@
       showToast("Packing list copied!");
     }
 
-    // Products & Media Upload
     function populateCategoryDropdown() {
       const sel = document.getElementById("prodCategorySelect");
       const opts = CATEGORIES.filter(c => c.id !== "All" && c.id !== "Favorites");
@@ -3367,7 +3420,7 @@
       box.innerHTML = renderMediaElement(src, "Preview", "width:100%;height:100%;object-fit:cover;", false);
     }
 
-    function compressImageDataUrl(dataUrl, maxDim = 480, quality = 0.72, callback) {
+    function compressImageDataUrl(dataUrl, maxDim = 340, quality = 0.58, callback) {
       const img = new Image();
       img.onload = () => {
         let w = img.width;
@@ -3397,24 +3450,38 @@
     }
 
     function processMediaFile(event, hiddenId, urlId, previewId) {
-      const file = event.target.files?.[0];
+      const inputEl = event.target;
+      const file = inputEl.files?.[0];
       if (!file) return;
+
+      if (file.type.startsWith("video/") && file.size > MAX_INLINE_VIDEO_BYTES) {
+        inputEl.value = "";
+        showToast("Video is over 3.5 MB — trim video or paste a video URL instead.", true);
+        return;
+      }
+
       const reader = new FileReader();
       reader.onload = ev => {
         const result = String(ev.target.result || "");
         if (file.type.startsWith("image/")) {
-          compressImageDataUrl(result, 480, 0.72, compressed => {
+          compressImageDataUrl(result, 340, 0.58, compressed => {
             document.getElementById(hiddenId).value = compressed;
             if (urlId) document.getElementById(urlId).value = "";
             renderMediaPreview(previewId, compressed);
-            showToast("Photo compressed & ready");
+            inputEl.value = "";
+            showToast("Photo compressed for fast saving");
           });
         } else {
           document.getElementById(hiddenId).value = result;
           if (urlId) document.getElementById(urlId).value = "";
           renderMediaPreview(previewId, result);
-          showToast("Video attached");
+          inputEl.value = "";
+          showToast("Video ready");
         }
+      };
+      reader.onerror = () => {
+        inputEl.value = "";
+        showToast("Could not read file — try again or use a media URL.", true);
       };
       reader.readAsDataURL(file);
     }
@@ -3614,7 +3681,6 @@
         </div>`).join("");
     }
 
-    // Settings & JSON Backup/Restore
     function addAdditionalNumberRow(initialVal = "") {
       const container = document.getElementById("additionalNumbersList");
       if (!container) return;
@@ -3753,7 +3819,7 @@
       try {
         const parsed = JSON.parse(raw);
         if (Array.isArray(parsed.products)) {
-          appState.products = parsed.products.filter(p => p.category !== "Milk" && !/^milk$/i.test(p.name || ""));
+          appState.products = sanitizeCatalogProducts(parsed.products);
         }
         if (Array.isArray(parsed.banners) && parsed.banners.length) appState.banners = parsed.banners;
         if (Array.isArray(parsed.orders)) appState.orders = parsed.orders;
@@ -3779,16 +3845,24 @@
     }
 
     // Boot Application
-    loadAppState();
-    persistAppState();
-    initBannerSwipeListeners();
-    renderBannersCarousel();
-    startCarouselTimer();
-    renderCategories();
-    renderProducts();
-    renderBasketModal();
-    updateEditorProfitBadge();
-    changeLanguage(appState.lang || "en");
+    function bootPreviewApp() {
+      try {
+        loadAppState();
+        persistAppState();
+        initBannerSwipeListeners();
+        renderBannersCarousel();
+        startCarouselTimer();
+        renderCategories();
+        renderProducts();
+        renderBasketModal();
+        updateEditorProfitBadge();
+        changeLanguage(appState.lang || "en");
+      } catch (err) {
+        showToast("Preview initialized with default store state.", false);
+      }
+    }
+
+    bootPreviewApp();
   </script>
 </body>
 </html>
